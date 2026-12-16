@@ -1,11 +1,12 @@
 """Verified Indian Income Tax Rules for FY 2026-27 (AY 2027-28).
 
-All rates, thresholds, effective dates, and official government references are
-kept in this rule module so tax computation stays deterministic and auditable.
+Governing legislation: Income-tax Act, 2025 (effective 1 April 2026) & Finance Act, 2026.
+All rates, thresholds, section citations, effective dates, and official sources are
+maintained here so tax computation remains deterministic and auditable.
 """
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 
 @dataclass(frozen=True)
@@ -42,6 +43,7 @@ class FinancialYearRules:
     new_regime_surcharge: List[SurchargeTier]
     old_regime_surcharge: List[SurchargeTier]
     caps: Dict[str, float]
+    section_references: Dict[str, str] = field(default_factory=dict)
     unresolved_assumptions: List[str] = field(default_factory=list)
 
 
@@ -50,7 +52,7 @@ FY_2026_27_RULES = FinancialYearRules(
     assessment_year="AY 2027-28",
     effective_from="2026-04-01",
     effective_to="2027-03-31",
-    governing_act="Income-tax Act, 2025 & Union Budget 2026-27 (New Regime Default)",
+    governing_act="Income-tax Act, 2025 & Finance Act, 2026 (Section 202 New Regime Default)",
     source_urls=[
         "https://www.incometax.gov.in/iec/foportal/",
         "https://incometaxindia.gov.in/",
@@ -107,8 +109,9 @@ FY_2026_27_RULES = FinancialYearRules(
     caps={
         "80c": 150_000.0,
         "80ccd_1b": 50_000.0,
-        "80ccd_2_new_pct": 0.14,  # Up to 14% of Basic + DA in New Regime
-        "80ccd_2_old_private_pct": 0.10,
+        "80ccd_2_new_pct": 0.14,  # 14% of Basic + DA under New Regime (all employers)
+        "80ccd_2_old_private_pct": 0.10,  # 10% for private sector under Old Regime
+        "80ccd_2_old_govt_pct": 0.14,  # 14% for Central/State Govt under Old Regime
         "80d_self_below_60": 25_000.0,
         "80d_self_senior": 50_000.0,
         "80d_parents_below_60": 25_000.0,
@@ -118,12 +121,34 @@ FY_2026_27_RULES = FinancialYearRules(
         "80ttb_senior_interest": 50_000.0,
         "professional_tax_max": 2_500.0,
         "freelance_44ada_presumptive_pct": 0.50,
+        "44ada_base_limit": 5_000_000.0,
+        "44ada_digital_limit": 7_500_000.0,
+        "44ada_max_cash_pct": 5.0,
+        "stcg_111a_rate": 0.20,
+        "ltcg_112a_rate": 0.125,
+        "ltcg_112a_exemption": 125_000.0,
+        "capital_gains_dividend_surcharge_cap": 0.15,
+    },
+    section_references={
+        "new_regime": "Section 202 (Income-tax Act, 2025)",
+        "rebate": "Section 156 (Income-tax Act, 2025)",
+        "standard_deduction": "Section 19 (Income-tax Act, 2025)",
+        "hra_exemption": "Section 11 / Schedule III (Income-tax Act, 2025)",
+        "deduction_80c": "Section 123 / Schedule XV (Income-tax Act, 2025)",
+        "nps": "Section 124 (Income-tax Act, 2025)",
+        "health_insurance": "Section 126 (Income-tax Act, 2025)",
+        "home_loan_interest": "Section 22 (Income-tax Act, 2025)",
+        "savings_senior_interest": "Section 153 (Income-tax Act, 2025)",
+        "presumptive_profession": "Section 58 (Income-tax Act, 2025)",
+        "stcg_equity": "Section 196 (Income-tax Act, 2025)",
+        "ltcg_equity": "Section 198 (Income-tax Act, 2025)",
+        "rounding_tax": "Nearest ₹10 rounding (Section 288B equivalent)",
     },
     unresolved_assumptions=[
-        "Calculations assume resident individual status for Section 87A rebate eligibility.",
-        "Special-rate incomes (e.g., STCG u/s 111A, LTCG u/s 112A, lottery/crypto) are excluded from the standard slab rebate and assume normal slab-rate salary/interest/freelance income.",
-        "Employer NPS (Section 80CCD(2)) cap is modeled at 14% of Basic + DA under New Regime and 10% for private-sector salaried employees under Old Regime.",
-        "Freelancer income uses simplified 50% presumptive expense deduction (akin to Section 44ADA) when presumptive mode is enabled; maintain books separately if receipts exceed statutory audit thresholds.",
+        "Calculations assume resident individual status for Section 156 (erstwhile Section 87A) rebate and unexhausted basic exemption adjustment.",
+        "Special-rate capital gains (Section 196 / 111A STCG at 20% and Section 198 / 112A LTCG at 12.5% above ₹1,25,000) are taxed separately and excluded from Section 156 / 87A rebate.",
+        "Surcharge on STCG (Sec 196), LTCG (Sec 198), and Dividend income is capped at 15%.",
+        "Presumptive profession income (Section 58 / 44ADA) requires notified profession status, ≥50% declared profit, and receipts ≤₹50L (or ≤₹75L if cash receipts ≤5%).",
         "Estimates are for planning only and do not constitute formal legal or chartered accountancy tax advice.",
     ],
 )

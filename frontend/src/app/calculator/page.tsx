@@ -34,7 +34,12 @@ const taxSchema = z.object({
   dividend_income: z.coerce.number().min(0),
   freelance_gross_receipts: z.coerce.number().min(0),
   freelance_presumptive_44ada: z.boolean(),
+  freelance_cash_receipts_pct: z.coerce.number().min(0).max(100).optional(),
+  freelance_declared_profit_pct: z.coerce.number().min(0).max(100).optional(),
   freelance_actual_expenses: z.coerce.number().min(0),
+  stcg_111a_gains: z.coerce.number().min(0).optional(),
+  ltcg_112a_gains: z.coerce.number().min(0).optional(),
+  is_govt_employee: z.boolean().optional(),
   rent_paid: z.coerce.number().min(0),
   lta_exemption: z.coerce.number().min(0),
   section_80c: z.coerce.number().min(0),
@@ -145,6 +150,8 @@ export default function TaxCalculatorPage() {
               <div><Label>Savings Bank Interest</Label><Input type="number" {...register("savings_interest")} /></div>
               <div><Label>FD / Other Interest</Label><Input type="number" {...register("fd_and_other_interest")} /></div>
               <div><Label>Dividend Income</Label><Input type="number" {...register("dividend_income")} /></div>
+              <div><Label>STCG Equity (111A / 196 @ 20%)</Label><Input type="number" {...register("stcg_111a_gains")} /></div>
+              <div><Label>LTCG Equity (112A / 198 @ 12.5% &gt; ₹1.25L)</Label><Input type="number" {...register("ltcg_112a_gains")} /></div>
               <div><Label>TDS Already Deducted</Label><Input type="number" {...register("tds_already_paid")} /></div>
 
               {(empType === "freelancer" || empType === "both") && (
@@ -153,10 +160,18 @@ export default function TaxCalculatorPage() {
                     <Label>Freelance Gross Receipts (₹)</Label>
                     <Input type="number" {...register("freelance_gross_receipts")} />
                   </div>
+                  <div>
+                    <Label>Cash Receipts % (≤5% unlocks ₹75L limit)</Label>
+                    <Input type="number" min={0} max={100} {...register("freelance_cash_receipts_pct")} />
+                  </div>
+                  <div>
+                    <Label>Declared Profit % (min 50% for 44ADA/58)</Label>
+                    <Input type="number" min={0} max={100} {...register("freelance_declared_profit_pct")} />
+                  </div>
                   <div className="flex items-center gap-2 pt-6">
                     <input type="checkbox" id="p44ada" {...register("freelance_presumptive_44ada")} />
                     <label htmlFor="p44ada" className="text-xs font-medium">
-                      Use 50% Presumptive Deduction (Sec 44ADA)
+                      Use Presumptive Taxation (Sec 44ADA / Sec 58)
                     </label>
                   </div>
                 </>
@@ -251,6 +266,19 @@ export default function TaxCalculatorPage() {
                   <p>
                     <strong>Effective:</strong> {result.effective_from} to {result.effective_to} ({result.assessment_year})
                   </p>
+                  {result.section_references && (
+                    <div>
+                      <p className="font-semibold text-slate-700 dark:text-slate-300 mb-1">Statutory Section Mapping:</p>
+                      <div className="grid grid-cols-1 gap-1 text-[11px]">
+                        {Object.entries(result.section_references).slice(0, 6).map(([k, v]) => (
+                          <div key={k} className="flex justify-between gap-2">
+                            <span className="capitalize text-slate-500">{k.replace(/_/g, " ")}</span>
+                            <span className="font-medium text-right">{v}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <div>
                     <p className="font-semibold text-slate-700 dark:text-slate-300 mb-1">Official Sources:</p>
                     <ul className="space-y-1">

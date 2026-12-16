@@ -31,7 +31,7 @@ def reconcile_ais_records(records: List[AISRecord]) -> Dict[str, Any]:
         elif abs(inc_diff) <= 2500 and abs(tds_diff) <= 250:
             status = "minor_variance"
             mismatch_count += 1
-            recommendation = "Small variance detected. Verify bank passbook / interest certificate before filing."
+            recommendation = "Small variance detected. Verify bank passbook / Form 26AS / interest certificate before filing."
         else:
             status = "mismatch"
             mismatch_count += 1
@@ -40,10 +40,15 @@ def reconcile_ais_records(records: List[AISRecord]) -> Dict[str, Any]:
                     f"AIS reports ₹{inc_diff:,.0f} higher income than declared. "
                     "Include omitted income in ITR or submit feedback on Income Tax AIS portal if incorrect."
                 )
-            else:
+            elif inc_diff < 0:
                 recommendation = (
                     f"Declared amount exceeds AIS by ₹{abs(inc_diff):,.0f}. "
                     "Retain Form 16 / bank statements in case of verification."
+                )
+            else:
+                recommendation = (
+                    f"Income matches, but TDS credit differs by ₹{abs(tds_diff):,.0f} "
+                    "(verify Form 26AS vs TDS claimed in ITR)."
                 )
 
         total_reported += r.reported_amount

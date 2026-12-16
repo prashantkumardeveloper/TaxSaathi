@@ -1,4 +1,7 @@
-"""Verified Indian Income Tax Rules for FY 2025-26 (AY 2026-27) for historical comparison."""
+"""Verified Indian Income Tax Rules for FY 2025-26 (AY 2026-27).
+
+Governing legislation: Income-tax Act, 1961 (as amended by Finance Act, 2025).
+"""
 
 from app.tax_engine.rules.fy_2026_27 import FinancialYearRules, SurchargeTier, TaxSlab
 
@@ -11,7 +14,8 @@ FY_2025_26_RULES = FinancialYearRules(
     source_urls=[
         "https://www.incometax.gov.in/iec/foportal/",
         "https://incometaxindia.gov.in/",
-        "https://www.indiabudget.gov.in/",
+        "https://www.indiabudget.gov.in/budget2025-26/",
+        "https://www.pib.gov.in/",
     ],
     new_regime_slabs=[
         TaxSlab(0, 400_000, 0.00),
@@ -65,6 +69,7 @@ FY_2025_26_RULES = FinancialYearRules(
         "80ccd_1b": 50_000.0,
         "80ccd_2_new_pct": 0.14,
         "80ccd_2_old_private_pct": 0.10,
+        "80ccd_2_old_govt_pct": 0.14,
         "80d_self_below_60": 25_000.0,
         "80d_self_senior": 50_000.0,
         "80d_parents_below_60": 25_000.0,
@@ -74,10 +79,34 @@ FY_2025_26_RULES = FinancialYearRules(
         "80ttb_senior_interest": 50_000.0,
         "professional_tax_max": 2_500.0,
         "freelance_44ada_presumptive_pct": 0.50,
+        "44ada_base_limit": 5_000_000.0,
+        "44ada_digital_limit": 7_500_000.0,
+        "44ada_max_cash_pct": 5.0,
+        "stcg_111a_rate": 0.20,
+        "ltcg_112a_rate": 0.125,
+        "ltcg_112a_exemption": 125_000.0,
+        "capital_gains_dividend_surcharge_cap": 0.15,
+    },
+    section_references={
+        "new_regime": "Section 115BAC(1A) (Income-tax Act, 1961)",
+        "rebate": "Section 87A (Income-tax Act, 1961)",
+        "standard_deduction": "Section 16(ia) (Income-tax Act, 1961)",
+        "hra_exemption": "Section 10(13A) & Rule 2A (Income-tax Act, 1961)",
+        "deduction_80c": "Section 80C (Income-tax Act, 1961)",
+        "nps": "Sections 80CCD(1B) & 80CCD(2) (Income-tax Act, 1961)",
+        "health_insurance": "Section 80D (Income-tax Act, 1961)",
+        "home_loan_interest": "Section 24(b) (Income-tax Act, 1961)",
+        "savings_senior_interest": "Sections 80TTA & 80TTB (Income-tax Act, 1961)",
+        "presumptive_profession": "Section 44ADA (Income-tax Act, 1961)",
+        "stcg_equity": "Section 111A (Income-tax Act, 1961)",
+        "ltcg_equity": "Section 112A (Income-tax Act, 1961)",
+        "rounding_tax": "Section 288B (Income-tax Act, 1961)",
     },
     unresolved_assumptions=[
-        "Calculations assume resident individual status for Section 87A rebate eligibility.",
-        "Special-rate capital gains are excluded from Section 87A rebate.",
+        "Calculations assume resident individual status for Section 87A rebate and unexhausted basic exemption adjustment.",
+        "Per Finance Act, 2025, Section 87A rebate under Section 115BAC(1A) excludes special-rate capital gains (Sec 111A at 20% and Sec 112A at 12.5% above ₹1,25,000).",
+        "Surcharge on STCG 111A, LTCG 112A, and Dividend income is capped at 15%.",
+        "Section 44ADA presumptive profession eligibility requires notified profession, ≥50% declared profit, and receipts ≤₹50L (or ≤₹75L if cash receipts ≤5%).",
         "Estimates are for planning only and do not constitute formal tax advice.",
     ],
 )

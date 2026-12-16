@@ -3,6 +3,7 @@ export interface TaxInputPayload {
   age_category: "below_60" | "senior_60_79" | "super_senior_80_plus";
   city_type: "metro" | "non_metro";
   employment_type: "salaried" | "freelancer" | "both";
+  is_govt_employee?: boolean;
   basic_salary: number;
   da: number;
   hra_received: number;
@@ -15,7 +16,11 @@ export interface TaxInputPayload {
   dividend_income: number;
   freelance_gross_receipts: number;
   freelance_presumptive_44ada: boolean;
+  freelance_cash_receipts_pct?: number;
+  freelance_declared_profit_pct?: number;
   freelance_actual_expenses: number;
+  stcg_111a_gains?: number;
+  ltcg_112a_gains?: number;
   rent_paid: number;
   lta_exemption: number;
   section_80c: number;
@@ -49,6 +54,9 @@ export interface RegimeResult {
   taxable_income: number;
   slab_breakdown: SlabItem[];
   slab_tax: number;
+  special_rate_tax?: number;
+  stcg_111a_tax?: number;
+  ltcg_112a_tax?: number;
   rebate_87a: number;
   marginal_relief_87a: number;
   tax_after_rebate: number;
@@ -69,6 +77,7 @@ export interface TaxComparisonResult {
   effective_from: string;
   effective_to: string;
   governing_act: string;
+  section_references?: Record<string, string>;
   source_urls: string[];
   unresolved_assumptions: string[];
   disclaimer: string;
@@ -206,7 +215,12 @@ export const DEFAULT_DEMO_INPUT: TaxInputPayload = {
   dividend_income: 6_500,
   freelance_gross_receipts: 0,
   freelance_presumptive_44ada: true,
+  freelance_cash_receipts_pct: 0,
+  freelance_declared_profit_pct: 50,
   freelance_actual_expenses: 0,
+  stcg_111a_gains: 0,
+  ltcg_112a_gains: 0,
+  is_govt_employee: false,
   rent_paid: 360_000,
   lta_exemption: 25_000,
   section_80c: 150_000,

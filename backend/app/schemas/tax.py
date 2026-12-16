@@ -22,6 +22,7 @@ class TaxInputSchema(BaseModel):
     age_category: str = "below_60"
     city_type: str = "metro"
     employment_type: str = "salaried"
+    is_govt_employee: bool = False
     basic_salary: float = Field(default=0.0, ge=0)
     da: float = Field(default=0.0, ge=0)
     hra_received: float = Field(default=0.0, ge=0)
@@ -34,7 +35,11 @@ class TaxInputSchema(BaseModel):
     dividend_income: float = Field(default=0.0, ge=0)
     freelance_gross_receipts: float = Field(default=0.0, ge=0)
     freelance_presumptive_44ada: bool = True
+    freelance_cash_receipts_pct: float = Field(default=0.0, ge=0, le=100)
+    freelance_declared_profit_pct: float = Field(default=50.0, ge=0, le=100)
     freelance_actual_expenses: float = Field(default=0.0, ge=0)
+    stcg_111a_gains: float = Field(default=0.0, ge=0)
+    ltcg_112a_gains: float = Field(default=0.0, ge=0)
     rent_paid: float = Field(default=0.0, ge=0)
     lta_exemption: float = Field(default=0.0, ge=0)
     section_80c: float = Field(default=0.0, ge=0)

@@ -151,21 +151,21 @@ export default function LandingPage() {
                     </p>
                     <p className="text-base font-bold mt-0.5">Aarav Sharma (₹18.99L Gross)</p>
                   </div>
-                  <Badge variant="success">Save ₹25,979</Badge>
+                  <Badge variant="success">Save ₹25,980</Badge>
                 </div>
                 <CardContent className="p-5 space-y-4">
                   <div className="grid grid-cols-2 gap-3">
                     <div className="rounded-lg border border-indigo-200 bg-indigo-50/70 p-3 dark:border-indigo-800 dark:bg-indigo-950/40">
                       <p className="text-xs text-slate-500 dark:text-slate-400">New Regime (Default)</p>
                       <p className="text-xl font-bold tabular-nums text-indigo-700 dark:text-indigo-300 mt-1">
-                        ₹1,56,416
+                        ₹1,56,420
                       </p>
                       <p className="text-[11px] text-emerald-600 font-medium mt-0.5">Recommended</p>
                     </div>
                     <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/50">
                       <p className="text-xs text-slate-500 dark:text-slate-400">Old Regime</p>
                       <p className="text-xl font-bold tabular-nums text-slate-800 dark:text-slate-200 mt-1">
-                        ₹1,82,395
+                        ₹1,82,400
                       </p>
                       <p className="text-[11px] text-slate-500 mt-0.5">With HRA + 80C + 80D</p>
                     </div>

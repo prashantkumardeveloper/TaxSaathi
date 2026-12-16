@@ -62,12 +62,17 @@ def validate_extracted_fields(
             }
         )
 
+    # Note: TDS exceeding estimated tax liability is valid (refund case).
+    # Only emit a non-blocking warning if extracted TDS exceeds entire Gross Salary.
     if tds > gross > 0:
         issues.append(
             {
-                "severity": "error",
+                "severity": "warning",
                 "field": "tds_deducted",
-                "message": "Extracted TDS exceeds Gross Salary, which is arithmetically invalid.",
+                "message": (
+                    "Extracted TDS exceeds Gross Salary in this document. "
+                    "Verify if TDS includes prior-employer/other-income tax (excess TDS is refundable)."
+                ),
             }
         )
 

@@ -16,7 +16,7 @@ import type { TDSProjectionResponse } from "@/lib/tax-types";
 
 export default function TdsProjectionPage() {
   const { taxInput } = useTaxSession();
-  const [annualTax, setAnnualTax] = useState(156_416);
+  const [annualTax, setAnnualTax] = useState(156_420);
   const [tdsYtd, setTdsYtd] = useState(taxInput.tds_already_paid);
   const [monthsCompleted, setMonthsCompleted] = useState(9);
   const [proj, setProj] = useState<TDSProjectionResponse | null>(null);

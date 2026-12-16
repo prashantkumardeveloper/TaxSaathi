@@ -110,3 +110,35 @@ def test_arithmetic_mismatch_and_ocr_fallback(tmp_path: Path, monkeypatch):
     # 600k + 200k = 800k != 950k -> arithmetic mismatch warning expected
     assert any("Arithmetic mismatch" in i["message"] for i in doc.validation_issues)
     db.close()
+
+
+def test_extracted_tds_exceeding_gross_is_warning_not_invalid_error(tmp_path: Path):
+    engine = create_engine(f"sqlite:///{tmp_path / 'test_tds.db'}")
+    Base.metadata.create_all(bind=engine)
+    Session = sessionmaker(bind=engine)
+    db = Session()
+
+    pdf_bytes = _make_synthetic_form16_pdf(
+        [
+            "Employer Name: Delta Corp",
+            "Financial Year: FY 2026-27",
+            "Basic Salary: INR 500,000",
+            "Gross Salary: INR 500,000",
+            "TDS Deducted: INR 520,000",
+        ]
+    )
+    p = tmp_path / "high_tds.pdf"
+    p.write_bytes(pdf_bytes)
+
+    doc = process_uploaded_document(
+        db=db,
+        user_id="test-user",
+        filename="high_tds_form16.pdf",
+        doc_type="form16",
+        file_bytes=pdf_bytes,
+        storage_path=p,
+    )
+    tds_issues = [i for i in doc.validation_issues if i["field"] == "tds_deducted"]
+    assert len(tds_issues) == 1
+    assert tds_issues[0]["severity"] == "warning"
+    db.close()
