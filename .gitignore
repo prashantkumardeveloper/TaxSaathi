@@ -1,0 +1,39 @@
+# Dependencies & Virtual Environments
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build & Test Outputs
+frontend/.next/
+frontend/out/
+frontend/playwright-report/
+frontend/test-results/
+.pytest_cache/
+coverage/
+*.tsbuildinfo
+
+# Environment & Secrets (NEVER commit real credentials)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Local Database & Runtime Uploads (NEVER commit user uploads)
+*.db
+*.sqlite
+*.sqlite3
+backend/taxsaathi.db
+backend/uploads/
+uploads/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
