@@ -2,12 +2,22 @@
 
 **Smart Tax Planning for Every Salaried Indian.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-taxsaathi--pearl.vercel.app-10B981?style=for-the-badge&logo=vercel&logoColor=white)](https://taxsaathi-pearl.vercel.app)
+
 [![Next.js](https://img.shields.io/badge/Next.js-15%20App%20Router-000000?logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.11+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-PostgreSQL%20%7C%20SQLite-D71F00)](https://www.sqlalchemy.org/)
 [![Pytest](https://img.shields.io/badge/Tests-Pytest%20%2B%20Vitest%20%2B%20Playwright-10B981)](#testing)
+
+---
+
+## 🚀 Live Demo
+
+**[Visit TaxSaathi – Live Application](https://taxsaathi-pearl.vercel.app)**
+
+TaxSaathi is deployed and accessible online in production—with the Next.js frontend hosted on **Vercel** and the FastAPI tax engine + PostgreSQL database running on **Render**. Explore the interactive FY 2026-27 dashboard, regime comparator, Form 16 extraction pipeline, and AIS reconciler immediately in zero-key demo mode.
 
 ---
 
@@ -43,7 +53,7 @@ TaxSaathi streamlines end-to-end tax planning into a unified workspace:
 - **Zero-Key Synthetic Demo Mode:** Fully functional out of the box with clearly labeled synthetic taxpayer data (`Aarav Sharma`), no paid AI API key required.
 - **Confidence Scores & Arithmetic Guardrails:** Field-level confidence indicators, duplicate document detection (SHA-256), and gross-vs-component sum mismatch alerts.
 - **Privacy & Security Controls:** Magic-byte file validation, non-public randomized upload storage, configurable automatic upload expiry, and 1-click full data deletion.
-- **Deployment Ready:** Vercel-ready Next.js frontend and Render/Railway-ready FastAPI backend with Alembic PostgreSQL migrations (and automatic SQLite fallback for local development).
+- **Production Deployed & CI/CD Ready:** Live Next.js frontend on [Vercel](https://taxsaathi-pearl.vercel.app) and FastAPI + PostgreSQL backend on Render with Alembic migrations (plus automatic SQLite fallback for local development).
 
 ---
 
