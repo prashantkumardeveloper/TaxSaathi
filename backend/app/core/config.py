@@ -3,7 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 from typing import List
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -36,6 +36,18 @@ class Settings(BaseSettings):
         alias="DATABASE_URL",
     )
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        url = (value or "").strip()
+        if not url:
+            return f"sqlite:///{DEFAULT_SQLITE_PATH.as_posix()}"
+        if url.startswith("postgres://"):
+            return "postgresql+psycopg2://" + url[len("postgres://") :]
+        if url.startswith("postgresql://"):
+            return "postgresql+psycopg2://" + url[len("postgresql://") :]
+        return url
+
     # CORS
     cors_origins_raw: str = Field(
         default="http://localhost:3000,http://127.0.0.1:3000",
@@ -55,7 +67,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> List[str]:
-        return [o.strip() for o in self.cors_origins_raw.split(",") if o.strip()]
+        return [o.strip().rstrip("/") for o in self.cors_origins_raw.split(",") if o.strip()]
 
     @property
     def max_upload_bytes(self) -> int:

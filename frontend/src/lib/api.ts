@@ -9,8 +9,13 @@ import type {
   UserProfile,
 } from "@/lib/tax-types";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1";
+const rawApiUrl = (
+  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1"
+).replace(/\/+$/, "");
+
+const API_BASE = rawApiUrl.endsWith("/api/v1")
+  ? rawApiUrl
+  : `${rawApiUrl}/api/v1`;
 
 const TOKEN_KEY = "taxsaathi_token";
 const USER_KEY = "taxsaathi_user";
